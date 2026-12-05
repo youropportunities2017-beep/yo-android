@@ -20,18 +20,17 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
-
-      - name: Install Android SDK
-        run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
-
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
 
       - name: Extract source
         run: unzip -q YO_Android_1.0_Source.zip -d yo-source
+
+      - name: Configure existing Android SDK
+        run: |
+          echo "sdk.dir=/usr/local/lib/android/sdk" > yo-source/local.properties
+          ls /usr/local/lib/android/sdk/platforms
 
       - name: Build debug APK
         working-directory: yo-source
